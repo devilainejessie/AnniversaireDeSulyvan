@@ -23,7 +23,8 @@
 *{box-sizing:border-box;min-width:0}
 html.lock{overflow:hidden}
 body{margin:0;background:#dfe2d4;color:var(--ink);font-family:Outfit,system-ui,sans-serif;overflow-x:clip}
-.page{position:relative;width:min(100vw,480px);margin:0 auto;aspect-ratio:260/1226;container-type:inline-size;overflow:hidden}
+.page{position:relative;width:min(100vw,480px,calc(100vh/1.68));width:min(100vw,480px,calc(100svh/1.68));margin:0 auto;aspect-ratio:260/1168;container-type:inline-size;overflow:hidden;overflow:clip;clip-path:inset(0 -100vw)}
+@supports (overflow:clip){.page{overflow:visible}}
 .abs{position:absolute}
 @keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-1.6cqw) rotate(2deg)}}
 @keyframes tw{0%,100%{transform:scale(.85) rotate(0);filter:brightness(1)}50%{transform:scale(1.06) rotate(6deg);filter:brightness(1.25)}}
@@ -56,8 +57,8 @@ body{margin:0;background:#dfe2d4;color:var(--ink);font-family:Outfit,system-ui,s
 
 <main class="page">
 <style>
-.bgA{inset:0;background:repeating-linear-gradient(90deg,#fbfbf2 0 2.3cqw,#dde1d1 2.3cqw 4.6cqw)}
-.bgB{inset:135.7cqw 0 0 0;background:repeating-linear-gradient(90deg,#eef1e2 0 2.3cqw,#bfcba6 2.3cqw 4.6cqw);-webkit-mask-image:linear-gradient(transparent,#000 50cqw);mask-image:linear-gradient(transparent,#000 50cqw)}
+.bgA{inset:0 -59.8cqw;background:repeating-linear-gradient(90deg,#fbfbf2 0 2.3cqw,#dde1d1 2.3cqw 4.6cqw)}
+.bgB{inset:135.7cqw -59.8cqw 0 -59.8cqw;background:repeating-linear-gradient(90deg,#eef1e2 0 2.3cqw,#bfcba6 2.3cqw 4.6cqw);-webkit-mask-image:linear-gradient(transparent,#000 50cqw);mask-image:linear-gradient(transparent,#000 50cqw)}
 .txt{left:0;right:0;text-align:center;margin:0;z-index:4}
 @keyframes rise{to{opacity:1;transform:none}}
 .t1{top:14cqw;font:italic 400 10.5cqw/1 "Grand Paradiso",Georgia,serif;color:#24483a}
@@ -89,9 +90,12 @@ body{margin:0;background:#dfe2d4;color:var(--ink);font-family:Outfit,system-ui,s
 .garl{left:0;top:0;width:100cqw;height:24cqw;z-index:4;pointer-events:none}
 .garl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bl{position:absolute;width:5.6cqw;transform:translate(-50%,-6%) rotate(var(--r));transform-origin:50% 0}
+.rg .bl:nth-child(3n){--t:2s}.rg .bl:nth-child(3n+1){--t:2.8s}.rg .bl:nth-child(4n){--t:1.7s}
+.rg .bl img,.rg .bl::before{animation:twk2 var(--t,2.4s) var(--d) ease-in-out infinite}
 .bl img{display:block;width:100%;animation:twk 2.6s var(--d) ease-in-out infinite alternate}
 .bl::before{content:"";position:absolute;left:50%;top:62%;width:15cqw;height:15cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,214,120,0) 65%);animation:twk 2.6s var(--d) ease-in-out infinite alternate}
 @keyframes twk{from{opacity:.7;filter:brightness(.92)}to{opacity:1;filter:brightness(1.18)}}
+@keyframes twk2{0%,100%{opacity:1;filter:brightness(1.2)}30%{opacity:.85;filter:brightness(1.02)}46%{opacity:.5;filter:brightness(.8)}52%{opacity:1;filter:brightness(1.3)}58%{opacity:.75;filter:brightness(.95)}64%{opacity:1;filter:brightness(1.25)}82%{opacity:.9;filter:brightness(1.08)}}
 </style>
 <div class="abs garl" id="garl"><svg viewBox="0 0 260 62" preserveAspectRatio="none"><path id="wire" d="M-4 6H266" fill="none" stroke="#d9c9a4" stroke-width="1.3"/><path d="M-4 6H266" fill="none" stroke="#b49b6c" stroke-width="1.3" stroke-dasharray="1.6 1.6" opacity=".8"/></svg></div>
 
@@ -241,11 +245,16 @@ body{margin:0;background:#dfe2d4;color:var(--ink);font-family:Outfit,system-ui,s
 mark{background:linear-gradient(transparent 52%,rgba(226,190,95,.55) 52%,rgba(226,190,95,.55) 92%,transparent 92%);color:inherit;padding:0 .25em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #toast{position:fixed;left:50%;bottom:6%;transform:translate(-50%,20px);z-index:40;max-width:88vw;padding:12px 18px;border-radius:14px;background:#24483a;color:#fff;font:500 14px/1.3 Epilogue,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.dec{width:var(--w);z-index:6;transform-origin:50% 100%;animation:flt var(--fd,5s) var(--dl) ease-in-out infinite}
+.dec:nth-of-type(2n){--fd:6.2s}
+@keyframes flt{0%,100%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(1cqw,-2.2cqw) rotate(1deg)}50%{transform:translate(0,-3.4cqw) rotate(3deg)}75%{transform:translate(-1cqw,-1.4cqw) rotate(0deg)}}
+.dec img{display:block;width:100%}
+.dec svg{display:block;width:40%;height:calc(var(--w)*1.1);margin:-.5cqw auto 0;overflow:visible}
 .tease{left:2cqw;right:2cqw;top:279.7cqw;margin:0;text-align:center;z-index:6;font:500 4.2cqw/1.2 Epilogue,Outfit,sans-serif;color:#24483a;letter-spacing:-.03em}
 .tease small{display:block;margin-top:1cqw;font:400 2.9cqw/1.3 Epilogue,Outfit,sans-serif;font-style:normal;color:#6f7d68}
 #play svg{width:4.8cqw;height:4.8cqw}
 #fav{color:rgba(255,255,255,.75)}#fav.on{color:#f0cf74}
-.b18{left:36cqw;top:366cqw;width:28cqw;z-index:7;border:0;background:none;padding:0;cursor:pointer}
+.b18{left:51.9cqw;top:344cqw;width:25.8cqw;z-index:7;border:0;background:none;padding:0;cursor:pointer}
 .b18 img{animation:bob 2.8s ease-in-out infinite alternate}
 .lab{left:6cqw;top:220.7cqw;margin:0;font:600 3.3cqw/1 Outfit,sans-serif;color:#3d5a45;letter-spacing:.01em;z-index:6}
 .cd{left:5cqw;right:5cqw;top:243.7cqw;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.4cqw}
@@ -260,15 +269,22 @@ mark{background:linear-gradient(transparent 52%,rgba(226,190,95,.55) 52%,rgba(22
 .tg small{display:block;margin-top:2cqw;font:500 3cqw/1 Epilogue,Outfit,sans-serif;color:#3d5a45;letter-spacing:-.01em}
 .hd{left:0;right:0;margin:0;text-align:center;z-index:6;font:500 5.6cqw/1 Epilogue,Outfit,sans-serif;color:#24483a;letter-spacing:-.03em}
 .rod{pointer-events:none;left:0;width:100cqw;top:235.7cqw;height:6cqw;z-index:6;overflow:visible}
-.fin{left:0;right:0;top:404cqw;margin:0;text-align:center;z-index:6}
+.fin{left:0;right:0;top:386cqw;margin:0;text-align:center;z-index:6}
 .fin b{display:block;font:italic 400 11cqw/1 "Grand Paradiso",Georgia,serif;color:#24483a}
 .rbox{position:relative;width:86cqw;margin:0 auto;padding:8cqw 4cqw 7cqw;border-radius:0;background:#ede8df url(paper3.jpg) center/cover;box-shadow:0 .6cqw 2.4cqw rgba(0,0,0,.18)}
 .rbox::before{content:"";position:absolute;inset:2.2cqw;border:1px solid rgba(201,162,74,.55);outline:1px solid rgba(201,162,74,.3);outline-offset:.8cqw;pointer-events:none}
-.rdiv{display:flex;align-items:center;gap:1.4cqw;width:24%;margin:2.6cqw auto 0}
+.rg{position:absolute;left:0;right:0;top:1.2cqw;height:9cqw;z-index:1;pointer-events:none}
+.rg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rg .bl{width:4.4cqw;margin:0!important;display:block}
+.rg .bl::before{width:12cqw;height:12cqw}
+.rst{position:absolute;animation:shine 2.4s ease-in-out infinite}
+.rst1{left:7%;top:44%;width:4.5cqw}.rst2{right:7%;top:30%;width:3.6cqw;animation-delay:1.2s}
+.rbox{padding-top:14cqw!important}
+.rdiv{display:flex;align-items:center;gap:1.4cqw;width:24%;margin:.6cqw auto 0}
 .rdiv::before,.rdiv::after{content:"";flex:1;height:.2cqw;background:#c9a24a}
 .rdiv img{width:2.4cqw}
 .rbox::after{content:"";position:absolute;left:50%;top:-6cqw;width:4cqw;height:13cqw;margin-left:-2cqw;background:url(pince.svg) center/100% 100% no-repeat;filter:drop-shadow(.3cqw .6cqw .6cqw rgba(0,0,0,.3))}
-.rbox h3{margin:0;font:italic 400 10.5cqw/1 "Grand Paradiso",Georgia,serif;color:#24483a}
+.rbox h3{margin:0;font:normal 400 10.5cqw/1 "Grand Paradiso",Georgia,serif;color:#24483a}
 .rbox>span{display:block;margin-top:2.6cqw!important;font-size:3.2cqw!important;color:#6f7d68!important}
 .rs{display:flex;justify-content:center;gap:3cqw;margin-top:4.5cqw}
 .rb{display:inline-flex;align-items:center;gap:1.6cqw;padding:2.2cqw 4.4cqw;border-radius:9cqw;color:#fff;text-decoration:none;font:600 3.4cqw/1 Epilogue,Outfit,sans-serif;box-shadow:0 1cqw 2.4cqw rgba(20,40,28,.22)}
@@ -278,6 +294,30 @@ mark{background:linear-gradient(transparent 52%,rgba(226,190,95,.55) 52%,rgba(22
 .fin span{display:block;margin-top:4.5cqw;font:400 3.1cqw/1.3 Epilogue,Outfit,sans-serif;color:#7d8a76}
 .fin sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .b18 img{display:block;width:100%;filter:drop-shadow(0 1.6cqw 1.6cqw rgba(120,90,20,.3))}
+
+/* lecteur compact */
+.player{padding:.3cqw;border-radius:4.5cqw;box-shadow:0 1.2cqw 3cqw rgba(30,45,35,.18)}
+.pl{grid-template-columns:13cqw 1fr;gap:3cqw;padding:2.2cqw 2.6cqw;border-radius:4.2cqw;background:#faf6ea}
+.pl::after,.pbg{display:none}
+.cover{width:13cqw;height:13cqw;border-radius:2.6cqw;box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.2)}
+.side{display:grid;grid-template-columns:1fr auto;column-gap:3cqw;align-items:center}
+.side b{grid-column:1;color:#24483a;font-size:4cqw}
+.side>span{grid-column:1;color:#7d8a76;font-size:2.8cqw}
+.bar{grid-column:1;margin-top:1.6cqw;height:.8cqw;background:rgba(36,72,58,.15)}
+.times,#back,#fwd,#fav{display:none!important}
+.ctl{grid-column:2;grid-row:1/4;margin:0}
+.lyr{margin-top:.6cqw;padding-top:1.6cqw;border-top:1px solid rgba(201,162,74,.35)}
+#ly1{height:8.6cqw;font-size:3.3cqw;color:#24483a}
+#ly2{display:none!important}
+
+
+.wf{left:4.5cqw;top:338cqw;width:30cqw;height:37.5cqw;margin:0;z-index:6;perspective:80cqw}
+.wfi{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(28deg) rotateZ(-2deg)}
+.wf .ph{position:absolute;left:14%;top:11.5%;width:72%;height:77%;transform:translateZ(.05cqw)}
+.wfr,.wfd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wfr{transform:translateZ(.1cqw)}
+.wfd{transform:translateZ(var(--z));filter:brightness(.6)}
+.wst{position:absolute;left:-6%;top:46%;width:24%;height:52%;background:linear-gradient(90deg,#1c1c1c,#3a3a3a);clip-path:polygon(35% 0,100% 0,100% 100%,0 100%);transform:translateZ(-2.5cqw);transform-origin:100% 50%;box-shadow:0 0 2cqw rgba(0,0,0,.3)}
 </style>
 <p class="abs tease">En attendant, appuyez sur play<br><mark>et chantez le refrain</mark> !</p>
 <div class="abs player"><div class="pl">
@@ -298,14 +338,16 @@ mark{background:linear-gradient(transparent 52%,rgba(226,190,95,.55) 52%,rgba(22
 </div></div>
 <audio id="au" src="musique.mp3" preload="metadata"></audio>
 
+<div class="abs dec" style="left:34.0cqw;top:333cqw;--w:10.6cqw;--dl:0s"><img src="b_sage.png" alt=""><svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M10 0C15 6 5 10 10 16S17 27 11 32C6 36 4 30 9 29C14 28 15 36 10 42S4 54 10 60C15 66 16 72 11 78S6 90 9 100" fill="none" stroke="#8a806b" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></div><div class="abs dec" style="left:42.7cqw;top:344cqw;--w:8.3cqw;--dl:-1s"><img src="b_white.png" alt=""><svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M10 0C15 6 5 10 10 16S17 27 11 32C6 36 4 30 9 29C14 28 15 36 10 42S4 54 10 60C15 66 16 72 11 78S6 90 9 100" fill="none" stroke="#8a806b" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></div><div class="abs dec" style="left:85.1cqw;top:331cqw;--w:10.6cqw;--dl:-.5s"><img src="b_gold.png" alt=""><svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M10 0C15 6 5 10 10 16S17 27 11 32C6 36 4 30 9 29C14 28 15 36 10 42S4 54 10 60C15 66 16 72 11 78S6 90 9 100" fill="none" stroke="#8a806b" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></div><div class="abs dec" style="left:78.2cqw;top:345cqw;--w:8.3cqw;--dl:-1.6s"><img src="b_green.png" alt=""><svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M10 0C15 6 5 10 10 16S17 27 11 32C6 36 4 30 9 29C14 28 15 36 10 42S4 54 10 60C15 66 16 72 11 78S6 90 9 100" fill="none" stroke="#8a806b" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></div>
+<figure class="abs wf"><div class="wfi"><img class="wfd" style="--z:-1.4cqw" src="wframe.svg" alt=""><img class="wfd" style="--z:-1.1cqw" src="wframe.svg" alt=""><img class="wfd" style="--z:-0.8cqw" src="wframe.svg" alt=""><img class="wfd" style="--z:-0.5cqw" src="wframe.svg" alt=""><img class="wfd" style="--z:-0.25cqw" src="wframe.svg" alt=""><div class="ph"><span>Photo 5</span><canvas></canvas></div><img class="wfr" src="wframe.svg" alt=""></div></figure>
 <button class="abs b18" id="b18" aria-label="Lancer des confettis"><img src="b18.png" alt=""></button>
-<img class="abs sh" src="s_l.png" alt="" style="left:27cqw;top:369cqw;width:6cqw;--dl:.4s">
-<img class="abs sh" src="s_r.png" alt="" style="left:66.5cqw;top:384cqw;width:5cqw;--dl:1.2s">
+<img class="abs sh" src="s_l.png" alt="" style="left:28cqw;top:334cqw;width:4.5cqw;--dl:.4s">
+<img class="abs sh" src="s_r.png" alt="" style="left:93cqw;top:361cqw;width:4.5cqw;--dl:1.2s">
 <p class="abs hd" style="top:229.2cqw">Rendez-vous dans</p>
 <svg class="abs rod" viewBox="0 0 260 16" preserveAspectRatio="none"><path d="M-2 4Q130 14 262 4" fill="none" stroke="#8a7050" stroke-width="2.4" stroke-linecap="round"/><path d="M-2 4Q130 14 262 4" fill="none" stroke="#d8c39a" stroke-width="2.4" stroke-dasharray="1.6 2.2"/><path d="M-2 4Q130 14 262 4" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".6" transform="translate(0,-.5)"/><g fill="url(#gold)" stroke="#9a7426" stroke-width=".4"><circle cx="39" cy="6.6" r="2.4"/><circle cx="99.8" cy="8.7" r="2.4"/><circle cx="160.4" cy="8.7" r="2.4"/><circle cx="221.3" cy="6.6" r="2.4"/></g></svg>
 <div class="abs cd"><div class="tg" style="--dl:0s"><i></i><div class="tc"><b id="cdD">--</b></div><small>jours</small></div><div class="tg" style="--dl:-.9s"><i></i><div class="tc"><b id="cdH">--</b></div><small>heures</small></div><div class="tg" style="--dl:-1.8s"><i></i><div class="tc"><b id="cdM">--</b></div><small>minutes</small></div><div class="tg" style="--dl:-2.7s"><i></i><div class="tc"><b id="cdS">--</b></div><small>secondes</small></div></div>
 
-<div class="abs fin"><div class="rbox"><h3>On vous attend !</h3><div class="rdiv"><img src="s_r.png" alt=""></div><span>Confirmez votre présence avant le <mark>1<sup>er</sup> août 2027</mark></span><div class="rs"><a id="rsM" class="rb msg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.5C6.6 2.5 2.4 6.5 2.4 11.7c0 2.8 1.2 5.2 3.2 6.9v3.3l3-1.7c1.1.3 2.2.5 3.4.5 5.4 0 9.6-4 9.6-9.2S17.4 2.5 12 2.5zm1 12.3-2.5-2.6-4.8 2.6 5.3-5.6 2.5 2.6 4.7-2.6z" fill="currentColor"/></svg>Messenger</a><a id="rsS" class="rb sms" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg>Message</a></div></div></div>
+<div class="abs fin"><div class="rbox"><div class="rg"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 3Q26 16 50 3Q74 16 98 3" fill="none" stroke="#d9c9a4" stroke-width=".55"/><path d="M2 3Q26 16 50 3Q74 16 98 3" fill="none" stroke="#b49b6c" stroke-width=".55" stroke-dasharray=".7 .7" opacity=".8"/></svg><span class="bl" style="left:10.6%;top:34.2%;--r:0deg;--d:-0.00s"><img src="bulb.png" alt=""></span><span class="bl" style="left:26.0%;top:47.6%;--r:0deg;--d:-0.60s"><img src="bulb.png" alt=""></span><span class="bl" style="left:41.4%;top:34.2%;--r:0deg;--d:-1.20s"><img src="bulb.png" alt=""></span><span class="bl" style="left:58.6%;top:34.2%;--r:0deg;--d:-1.80s"><img src="bulb.png" alt=""></span><span class="bl" style="left:74.0%;top:47.6%;--r:0deg;--d:-2.40s"><img src="bulb.png" alt=""></span><span class="bl" style="left:89.4%;top:34.2%;--r:0deg;--d:-0.40s"><img src="bulb.png" alt=""></span></div><img class="rst rst1" src="s_l.png" alt=""><img class="rst rst2" src="s_r.png" alt=""><h3>On vous attend !</h3><div class="rdiv"><img src="s_r.png" alt=""></div><span>Confirmez votre présence avant le <mark>1<sup>er</sup> août 2027</mark></span><div class="rs"><a id="rsM" class="rb msg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.5C6.6 2.5 2.4 6.5 2.4 11.7c0 2.8 1.2 5.2 3.2 6.9v3.3l3-1.7c1.1.3 2.2.5 3.4.5 5.4 0 9.6-4 9.6-9.2S17.4 2.5 12 2.5zm1 12.3-2.5-2.6-4.8 2.6 5.3-5.6 2.5 2.6 4.7-2.6z" fill="currentColor"/></svg>Messenger</a><a id="rsS" class="rb sms" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg>Message</a></div></div></div>
 </main>
 
 <script>
@@ -313,6 +355,9 @@ mark{background:linear-gradient(transparent 52%,rgba(226,190,95,.55) 52%,rgba(22
 const $=id=>document.getElementById(id);
 const root=document.documentElement,body=document.body;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{history.scrollRestoration='manual'}catch(e){}
+scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 /* guirlande lumineuse */
 {const w=$('wire'),L=w.getTotalLength(),n=9;let h='';
