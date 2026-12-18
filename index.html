@@ -498,7 +498,7 @@ function toast(t){let d=document.getElementById('toast');if(!d){d=document.creat
 /* réponses : à remplir */
 {const RSVP={messenger:'melissa.lafosse.35',tel:'+33624093980'};
 const MSG="Hello Mélissa, cette carte d’invitation est vraiment superbe ! Nous te confirmons notre présence, nous serons … personnes ! Belle journée ! 😁",txt=encodeURIComponent(MSG);
-if(RSVP.messenger){$('rsM').href='https://m.me/'+RSVP.messenger;$('rsM').addEventListener('click',()=>{try{navigator.clipboard.writeText(MSG).then(()=>toast('Message copié : collez-le dans Messenger 💬')).catch(()=>{})}catch(e){}})}
+if(RSVP.messenger){$('rsM').href='https://m.me/'+RSVP.messenger;}
 else $('rsM').style.display='none';
 if(RSVP.tel)$('rsS').href='sms:'+RSVP.tel+'?&body='+txt;}
 /* ballon 18 */
